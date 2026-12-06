@@ -1,0 +1,26 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoTrace · Character Pack</title><link rel="stylesheet" href="assets/style.css"></head><body><main>
+<header><h1>AutoTrace <span>Character Pack</span></h1><p class="mu">Gambar → trace → bagian karakter → kode Node.js + canvas + ffmpeg.</p></header>
+<section class="card"><h2>1 · Gambar</h2>
+<div class="row"><button class="btn pri" id="pick">Pilih gambar</button><span class="mu" id="fname">Belum ada gambar</span></div>
+<input type="file" id="f" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="well checker"><canvas id="pv" width="1" height="1"></canvas></div>
+<label class="chk"><input type="checkbox" id="bgOn" checked> Hapus background (dari tepi gambar)</label>
+<label class="fld"><span>Toleransi warna latar <output id="o-tol">28</output></span><input type="range" id="tol" min="4" max="90" value="28"></label>
+<label class="fld"><span>Jumlah warna <output id="o-colors">12</output></span><input type="range" id="colors" min="2" max="32" value="12"></label>
+<label class="fld"><span>Buang bercak kecil (px²) <output id="o-minArea">16</output></span><input type="range" id="minArea" min="2" max="200" value="16"></label>
+<div id="status" class="mu" role="status" aria-live="polite">Pilih gambar untuk memulai.</div>
+<div class="bar" id="progress" hidden><i id="bar"></i></div>
+<button class="btn pri" id="go" disabled>Trace sekarang</button></section>
+<section class="card" id="ed" hidden><h2>2 · Bagian &amp; animasi</h2>
+<div class="row"><button class="btn" id="vTrace" aria-pressed="true">Trace</button><button class="btn" id="vPhoto" aria-pressed="false">Gambar</button><span class="mu">Kemiripan: <b id="score">–</b></span></div>
+<div class="well checker"><canvas id="cv" width="1" height="1" aria-label="Pratinjau karakter"></canvas></div>
+<div class="row"><button class="btn" id="mAssign" aria-pressed="true">Pilih shape</button><button class="btn" id="mPivot" aria-pressed="false">Atur pivot</button></div>
+<label class="chk"><input type="checkbox" id="same" checked> Ketuk = semua shape berwarna sama</label>
+<p class="mu" id="hint">Buat bagian, pilih, lalu ketuk shape di kanvas. Ketuk lagi untuk melepas.</p>
+<div class="row"><input type="text" id="pname" placeholder="Nama bagian (mis. mata kiri)" aria-label="Nama bagian"><select id="prole" aria-label="Peran"><option value="eye">Mata</option><option value="mouth">Mulut</option><option value="hair">Rambut</option><option value="head">Kepala</option><option value="arm">Lengan</option><option value="body">Badan</option><option value="static">Diam</option></select><button class="btn pri" id="addPart">Tambah</button></div>
+<ul id="plist" class="plist"></ul>
+<div class="row"><button class="btn" id="play" aria-pressed="false">Putar animasi</button><label class="chk"><input type="checkbox" id="talk"> Bicara</label></div>
+<label class="fld"><span>Nama karakter</span><input type="text" id="cname" value="karakter"></label>
+<button class="btn pri" id="dl">Unduh Character Pack (.zip)</button></section>
+</main><div id="toast" class="toast" role="status" hidden></div>
+<script src="assets/zip.js"></script><script src="templates/draw.js"></script><script src="templates/anim.js"></script><script src="assets/app.js"></script></body></html>
